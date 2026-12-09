@@ -1,64 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Website</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(circle at top, #24103f, #090611 65%);
-      color: #f7f2ff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    main {
-      width: min(100%, 620px);
-      padding: 48px 28px;
-      border: 1px solid #6735a0;
-      border-radius: 24px;
-      background: rgba(20, 12, 32, .88);
-      box-shadow: 0 18px 60px rgba(112, 43, 190, .2);
-    }
-    .tag {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid #7544a8;
-      border-radius: 999px;
-      color: #d8b4fe;
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
-    h1 {
-      margin: 22px 0 12px;
-      color: #c084fc;
-      font-size: clamp(32px, 7vw, 52px);
-    }
-    p { color: #c9bfd6; line-height: 1.7; }
-    a {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      background: #8b5cf6;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    a:hover { background: #a78bfa; }
-  </style>
-</head>
-<body>
-  <main>
-    <span class="tag">MY FIRST WEBSITE</span>
-    <h1>Welcome!</h1>
-    <p>This website is successfully hosted with DARK HOST.</p>
-    <a href="#" onclick="alert('Your website is working!'); return false;">Test button</a>
-  </main>
-</body>
-</html>
+
+{% extends "base.html" %}
+{% block title %}REZX HOST — Website Hosting{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="eyebrow"><span></span> REZX HOST PLATFORM</div>
+  <h1>Deploy your website.<br><em>Make it live.</em></h1>
+  <p class="hero-copy">
+    A simple and powerful platform to publish your websites.
+    Upload your project and make it available online.
+  </p>
+
+  <div class="hero-actions">
+    {% if current_user %}
+      <a class="button primary" href="{{ url_for('dashboard') }}">
+        Open Dashboard <b>→</b>
+      </a>
+      <a class="button secondary" href="{{ url_for('deploy') }}">
+        New Deployment
+      </a>
+    {% else %}
+      <a class="button primary" href="{{ url_for('register') }}">
+        Get Started <b>→</b>
+      </a>
+      <a class="button secondary" href="{{ url_for('login') }}">
+        Login
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="hero-note">FAST · SIMPLE · RELIABLE</div>
+</section>
+
+<section class="feature-grid">
+  <article class="feature">
+    <div class="feature-icon">⚡</div>
+    <h3>Quick Deployment</h3>
+    <p>Publish your static website by uploading a ZIP file.</p>
+  </article>
+
+  <article class="feature">
+    <div class="feature-icon">◇</div>
+    <h3>Easy Management</h3>
+    <p>Manage your published projects from one dashboard.</p>
+  </article>
+
+  <article class="feature">
+    <div class="feature-icon">⌘</div>
+    <h3>Simple Platform</h3>
+    <p>Everything you need to get your website online.</p>
+  </article>
+</section>
+
+<div class="notice">
+  <strong>REZX HOST</strong> — Your projects, your control.
+  Create an account and start publishing your websites.
+</div>
+{% endblock %}
