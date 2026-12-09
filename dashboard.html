@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — DARK HOST{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span></span> CONTROL PANEL</div><h1>Your dashboard</h1><p class="muted">Welcome, {{ current_user.username }}. Manage your published websites.</p></div>
+  <a class="button primary" href="{{ url_for('deploy') }}">＋ New website</a>
+</section>
+<div class="stat-row">
+  <div class="stat-card"><span>PROJECTS</span><strong>{{ sites|length }}</strong><small>Your published websites</small></div>
+  <div class="stat-card"><span>ACCOUNT</span><strong class="stat-word">ACTIVE</strong><small>{{ current_user.email }}</small></div>
+</div>
+<section class="section-head"><h2>Your websites</h2><span>{{ sites|length }} total</span></section>
+{% if sites %}
+  <div class="site-list">
+  {% for site in sites %}
+    <article class="site-item">
+      <div class="site-symbol">↗</div>
+      <div class="site-info"><h3>{{ site.name }}</h3><a href="{{ url_for('published_site', slug=site.slug) }}" target="_blank" rel="noopener">/sites/{{ site.slug }}/</a><small>Created {{ site.created_at }}</small></div>
+      <div class="site-actions">
+        <a class="button secondary small" href="{{ url_for('published_site', slug=site.slug) }}" target="_blank" rel="noopener">Visit</a>
+        <form method="post" action="{{ url_for('delete_site', site_id=site.id) }}" data-confirm="Delete this website permanently?">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="button danger small" type="submit">Delete</button>
+        </form>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><div class="empty-icon">◇</div><h2>No websites yet</h2><p>Upload your first static website ZIP to publish it here.</p><a class="button primary" href="{{ url_for('deploy') }}">Deploy your first website →</a></div>
+{% endif %}
+{% endblock %}

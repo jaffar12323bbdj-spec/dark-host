@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Login' }} — DARK HOST{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <div class="eyebrow"><span></span> DARK HOST ACCOUNT</div>
+    <h1>{{ 'Create your account' if mode == 'register' else 'Welcome back' }}</h1>
+    <p class="muted">{{ 'Start publishing your websites.' if mode == 'register' else 'Log in to manage your projects.' }}</p>
+    <form method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      {% if mode == 'register' %}
+        <label>Username</label>
+        <input name="username" autocomplete="username" minlength="3" maxlength="24" placeholder="yourname" required>
+      {% endif %}
+      <label>Email</label>
+      <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input name="password" type="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" placeholder="{{ 'At least 10 characters' if mode == 'register' else 'Your password' }}" required>
+      <button class="button primary full" type="submit">{{ 'Create account' if mode == 'register' else 'Log in' }} <b>→</b></button>
+    </form>
+    <p class="auth-switch">
+      {% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Log in</a>
+      {% else %}New to DARK HOST? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}
+    </p>
+  </div>
+</section>
+{% endblock %}
